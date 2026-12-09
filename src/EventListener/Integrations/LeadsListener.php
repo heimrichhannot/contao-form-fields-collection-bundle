@@ -17,6 +17,13 @@ class LeadsListener
             return;
         }
 
+        $value = $event->getValue();
+        if (!\is_scalar($value) || '' === trim((string) $value)) {
+            $event->stopPropagation();
+
+            return;
+        }
+
         $format = match ($event->getField()['dateTimeType']) {
             'date' => Date::getNumericDateFormat(),
             'time' => Date::getNumericTimeFormat(),
@@ -30,7 +37,7 @@ class LeadsListener
         }
 
         try {
-            $event->setValue((new Date($event->getValue(), $format))->tstamp);
+            $event->setValue((new Date((string) $value, $format))->tstamp);
         } catch (\Exception) {
         }
 
@@ -44,6 +51,13 @@ class LeadsListener
             return;
         }
 
+        $value = $event->getValue();
+        if (!is_numeric($value)) {
+            $event->stopPropagation();
+
+            return;
+        }
+
         $format = match ($event->getField()['dateTimeType']) {
             'date' => Date::getNumericDateFormat(),
             'time' => Date::getNumericTimeFormat(),
@@ -57,7 +71,7 @@ class LeadsListener
         }
 
         try {
-            $event->setLabel(Date::parse($format, $event->getValue()));
+            $event->setLabel(Date::parse($format, (int) $value));
         } catch (\Exception) {
         }
 

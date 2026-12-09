@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased]
+
+## [0.3.1] - 2026-12-09
+
+- Fixed: empty date and time fields remain empty in Leads. Valid times at the Unix epoch, including timestamps `0` and `-3600`, retain their labels ([#5](https://github.com/heimrichhannot/contao-form-fields-collection-bundle/pull/5)).
+
 ## [0.3.0] - 2026-09-22
 
 - Added: Twig versions of `form_huh_datetime`, `form_huh_single_checkbox`, and `form_huh_single_checkbox_bs5`, based on Contao's core form templates. The corresponding `.html5` templates remain available.
